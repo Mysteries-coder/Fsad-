@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Prescription History</title>
+
+    <style>
+        :root {
+            --primary: #2d3e30;
+            --accent: #6b8e23;
+            --bg: #f4f6f8;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            border: 1px solid white;
+            padding: 6px 12px;
+            border-radius: 5px;
+        }
+
+        /* Container */
+        .container {
+            padding: 40px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: #eaeaea;
+            padding: 15px;
+            text-align: left;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* Empty state */
+        .empty {
+            padding: 20px;
+            text-align: center;
+            color: #888;
+        }
+
+        /* Button */
+        .back-btn {
+            margin-top: 20px;
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>AyurSutra | Prescription History</h2>
+    <a href="/doctor-dashboard">Back</a>
+</div>
+
+<div class="container">
+
+    <h2>Patient Prescription Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Medicine</th>
+                <th>Dosage</th>
+                <th>Frequency</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <!-- If data exists -->
+            <tr th:each="p : ${prescriptions}">
+                <td th:text="${p.medicineName}"></td>
+                <td th:text="${p.dosage}"></td>
+                <td th:text="${p.frequency}"></td>
+            </tr>
+
+            <!-- If empty -->
+            <tr th:if="${#lists.isEmpty(prescriptions)}">
+                <td colspan="3" class="empty">
+                    No prescriptions found for this patient.
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <a href="/doctor-dashboard" class="back-btn">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

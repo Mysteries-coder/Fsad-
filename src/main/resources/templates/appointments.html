@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Appointments</title>
+
+<style>
+:root {
+    --primary-sage: #7C9082;
+    --dark-forest: #2d3e30;
+    --accent-terra: #C87941;
+    --soft-cream: #F9F6F0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--soft-cream);
+    margin: 0;
+}
+
+.navbar {
+    background: var(--dark-forest);
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.container {
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #eee;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.status {
+    background: #e8f5e9;
+    color: green;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--primary-sage);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>AyurSutra | Appointments</h2>
+    <a href="/patient-dashboard" style="color:white;">Back</a>
+</div>
+
+<div class="container">
+
+<div class="card">
+    <h3>Your Booked Sessions</h3>
+
+    <table>
+        <tr>
+            <th>Therapy</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        <tr th:each="a : ${appointments}">
+            <td th:text="${a.therapyName}"></td>
+            <td th:text="${a.scheduleTime}"></td>
+            <td><span class="status" th:text="${a.status}"></span></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(appointments)}">
+            <td colspan="3">No appointments found</td>
+        </tr>
+
+    </table>
+
+    <a href="/patient-dashboard" class="back-btn">← Back</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
